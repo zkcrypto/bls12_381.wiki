@@ -2,7 +2,7 @@
 
 BLS12-381 is defined over a 381-bit base field F<sub>p</sub> with
 
-* `p = 0x1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab`
+* p = 0x1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab
 
 ### Saturated arithmetic
 
