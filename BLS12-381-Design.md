@@ -44,7 +44,7 @@ Given `z = -0xd201000000010000`, we have
     * F<sub>p<sup>6</sup></sub> can be constructed as F<sub>p<sup>2</sup></sub>(v) / v^3 - u - 1, as u + 1 is cubic non-residue in F<sub>p<sup>2</sup></sub>.
     * F<sub>p<sup>12</sup></sub> can be constructed as F<sub>p<sup>6</sup></sub>(w) / w^2 - v. (We know that v is quadratic non-residue because it is the cube root of a quadratic/cubic non-residue.)
 * BLS12-381's twist E' is referred to as an "M-type" twist because the curve equation contains the quadratic/cubic non-residue in the numerator, rather than "D-type" twists that contain it in the denominator.
-    * From this, it follows that the twisting isomorphism from E to E' is the desired approach for the purposes of the pairing function.
+    * From this, it follows that the twisting isomorphism from E to E' is the desired approach for the purposes of the pairing function. This is defined as (x, y) -> (xv, yvw).
 
 ## Alternatives to BLS12-381
 
