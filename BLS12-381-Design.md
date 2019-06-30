@@ -43,10 +43,11 @@ Given `z = -0xd201000000010000`, we have
     * E'(F<sub>p<sup>2</sup></sub>) : y<sup>2</sup> = x<sup>3</sup> + 4(u + 1) is the immediately determined sextic twist of E. G<sub>2</sub> is the r-order subgroup of E'.
     * F<sub>p<sup>6</sup></sub> can be constructed as F<sub>p<sup>2</sup></sub>(v) / v^3 - u - 1, as u + 1 is cubic non-residue in F<sub>p<sup>2</sup></sub>.
     * F<sub>p<sup>12</sup></sub> can be constructed as F<sub>p<sup>6</sup></sub>(w) / w^2 - v. (We know that v is quadratic non-residue because it is the cube root of a quadratic/cubic non-residue.)
-* BLS12-381's twist E' is referred to as an "M-type" twist because the curve equation contains the quadratic/cubic non-residue in the numerator, rather than "D-type" twists that contain it in the denominator.
-    * From this, it follows that the twisting isomorphism from E to E' is the desired approach for the purposes of the pairing function. This is defined as (x, y) -> (xv, yvw), since by rescaling y^2 = x^3 + 4 by (u+1) we get y^2 (u+1) = x^3 (u+1) + 4(u+1) or alternatively (y')^2 = (x')^3 + 4(u+1) for solution (x', y') on the twist E' where
-        * (x')^3 = x^3 (u+1) and so x' = x(u+1)^(1/3) = xv
-        * (y')^2 = y^2 (u+1) and so y' = y(u+1)^(1/2) = y v^(3/2) = y v v^(1/2) = y v w
+
+BLS12-381's twist E' is referred to as an "M-type" twist because the curve equation contains the quadratic/cubic non-residue in the numerator, rather than "D-type" twists that contain it in the denominator.
+* From this, it follows that the twisting isomorphism from E to E' is the desired approach for the purposes of the pairing function. This is defined as (x, y) -> (xv, yvw), since by rescaling y^2 = x^3 + 4 by (u+1) we get y^2 (u+1) = x^3 (u+1) + 4(u+1) or alternatively (y')^2 = (x')^3 + 4(u+1) for solution (x', y') on the twist E' where
+    * (x')^3 = x^3 (u+1) and so x' = x(u+1)^(1/3) = xv
+    * (y')^2 = y^2 (u+1) and so y' = y(u+1)^(1/2) = y v^(3/2) = y v v^(1/2) = y v w
 
 ## Alternatives to BLS12-381
 
