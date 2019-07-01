@@ -14,13 +14,13 @@ It is definitely possible to use unsaturated arithmetic, but after some experime
 
 We say that an element of F<sub>p</sub> is **normalized** if it is expressed as a 384-bit integer such that it is less than p. We do not always need for an element to be normalized for us to proceed to perform arithmetic over it; we can add several elements together without overflowing the size of the 384-bit integer type.
 
-Generally speaking, an element of F<sub>p</sub> has an associated **magnitude** M which statically guarantees that it is less than or equal to (p - 1) * M. Normalized field elements have magnitude M=1. The largest magnitude is M=9 as (p - 1)*9 < 2^384 but (p - 1)*10 > 2^384.
+Generally speaking, an element of F<sub>p</sub> has an associated **magnitude** M which statically guarantees that it is less than or equal to p * M - 1. Normalized field elements have magnitude M=1. The largest magnitude is M=9 as p*9 - 1 < 2^384 but p*10 - 1 > 2^384.
 
-We say that the sum of two elements of magnitude M and N respectively is M+N.
+We say that the sum of two elements of magnitude M and N is M+N, since although p*M - 1 + p*N - 1 has maximum value p*(M+N) - 2, this is always smaller than p*(M+N) - 1.
 
 ### Negation
 
-It is possible to negate an element of magnitude M by subtracting it from p*M, producing an element of magnitude M+1.
+It is possible to negate an element of magnitude M by subtracting it from p*M. If the original value was zero, we can preserve it, and if it is not then we know the resulting value is still of magnitude M, so this operation has no effect on the magnitude of the element.
 
 ### Partial reduction
 
@@ -42,9 +42,9 @@ This is a cheap method of reducing the magnitude of elements so that they can be
 
 ### Field multiplication
 
-The prime `p` does not have any favorable structure and so we must use Montgomery reductions to implement multiplication for F<sub>p</sub>. We introduce a "wide" type that is the result of computing the product of two elements of F<sub>p</sub>, and that this wide type is a 768-bit integer. We say that the magnitude of a wide element is the product of the magnitudes of the two F<sub>p</sub> factors, or specifically that a wide element of magnitude M is guaranteed to be less than or equal to (p-1)^2 * M.
+The prime `p` does not have any favorable structure and so we must use Montgomery reductions to implement multiplication for F<sub>p</sub>. We introduce a "wide" type that is the result of computing the product of two elements of F<sub>p</sub>, and that this wide type is a 768-bit integer. We say that the magnitude of a wide element is the product of the magnitudes of the two F<sub>p</sub> factors, or specifically that a wide element of magnitude M is guaranteed to be less than or equal to p^2 * M.
 
-Although in practice ((p - 1) * 9)^2 < 2^768, and so two elements of magnitude 9 can be multiplied together and fit within a wide type, the Montgomery reduction requires that the product be smaller than 2^256 * p. This is always the case as long as the magnitude of the wide element is 9. Therefore, we require that wide elements have at most magnitude 9. (This implicitly means that, unless reductions are applied, we can only perform multiplication of two elements of F<sub>p</sub> so long as the product of their magnitudes is 9.)
+Although in practice (p * 9 - 1)^2 < 2^768, and so two elements of magnitude 9 can be multiplied together and fit within a wide type, the Montgomery reduction requires that the product be smaller than 2^256 * p. This is always the case as long as the magnitude of the wide element is 9. Therefore, we require that wide elements have at most magnitude 9. (This implicitly means that, unless reductions are applied, we can only perform multiplication of two elements of F<sub>p</sub> so long as the product of their magnitudes is 9.)
 
 The result of a Montgomery reduction is an element of F<sub>p</sub> with magnitude 2.
 
