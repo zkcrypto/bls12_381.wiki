@@ -24,7 +24,7 @@ It is possible to negate an element of magnitude M by subtracting it from p*M. I
 
 ### Partial reduction
 
-If we have an element of F<sub>p</sub> of magnitude M we can subtract it by `p \* N` for some magnitude N. The result will either underflow (and so the original value is of magnitude N) or it will not underflow (and so the result is of magnitude M - N). We can thus conditionally swap based on whether underflow occurred, and assume statically that the magnitude of the result is max(N, M - N).
+If we have an element of F<sub>p</sub> of magnitude M we can subtract it by `p * N` for some magnitude N. The result will either underflow (and so the original value is of magnitude N) or it will not underflow (and so the result is of magnitude M - N). We can thus conditionally swap based on whether underflow occurred, and assume statically that the magnitude of the result is max(N, M - N).
 
 This is a cheap method of reducing the magnitude of elements so that they can be added or multiplied together.
 
